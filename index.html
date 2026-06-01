@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Etsy Image Alt Text & SEO Optimizer | Image SEO Tool for Sellers</title>
+  <meta name="description" content="Free browser tool to generate SEO‑optimized alt text for Etsy listing images. Perfect for Amazon, Shopify, and Etsy sellers. Bulk CSV ready.">
+  <meta name="keywords" content="shopify csv bulk editor, amazon listing split test, etsy tag generator, csv seo optimizer, shopify seo meta tags, amazon sellers, shopify sellers, etsy sellers, csv tools, seo tools">
+  <meta name="author" content="Image SEO Optimizer">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/etsy-image-alt-seo-optimizer">
+
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #fafafa;
+      color: #1e1e1e;
+      line-height: 1.5;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #164a41, #2b7a62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      color: #3a5a4e;
+      margin-top: 0.3rem;
+      font-size: 1.05rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+      border: 1px solid #e9eef0;
+    }
+
+    .tool-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    @media (min-width: 700px) {
+      .tool-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .tool-grid .input-area {
+        flex: 2;
+        min-width: 280px;
+      }
+      .tool-grid .output-area {
+        flex: 3;
+        min-width: 300px;
+      }
+    }
+
+    label {
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #1f3b33;
+    }
+
+    textarea, input, .alt-output-box {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #d0dad6;
+      border-radius: 40px;
+      font-size: 1rem;
+      background: white;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    textarea {
+      border-radius: 24px;
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: #2b7a62;
+      box-shadow: 0 0 0 3px rgba(43, 122, 98, 0.2);
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .input-group small {
+      display: block;
+      color: #4b6a5e;
+      margin-top: 0.25rem;
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      background: #1f4e41;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+    }
+
+    .btn:hover {
+      background: #123b30;
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #e2ebe7;
+      color: #1f3b33;
+      margin-left: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      background: #cbdad3;
+    }
+
+    .alt-output-box {
+      background: #f4f9f7;
+      border: 1px solid #cbdad3;
+      border-radius: 24px;
+      min-height: 120px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 1rem 0 0.8rem;
+    }
+
+    .badge {
+      background: #e2f0ea;
+      color: #1a4a3c;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      display: inline-block;
+      margin-bottom: 0.6rem;
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .seo-preview {
+      background: #f9fcfb;
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+      margin-top: 1.2rem;
+      border-left: 4px solid #2b7a62;
+    }
+
+    .seo-preview span {
+      font-weight: 500;
+      color: #0a2b22;
+    }
+
+    .ad-placeholder {
+      background: #f0f5f2;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      text-align: center;
+      color: #2e5b4b;
+      border: 1px dashed #bccfc6;
+      margin: 1.8rem 0 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .ad-placeholder strong {
+      font-weight: 600;
+    }
+
+    .affiliate-resources {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border: 1px solid #e0eae5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .affiliate-resources h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1b4237;
+      margin-bottom: 0.3rem;
+    }
+
+    .affiliate-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.8rem;
+    }
+
+    .affiliate-links a {
+      color: #1f6b55;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+    }
+
+    .affiliate-links a:hover {
+      border-bottom-color: #1f6b55;
+    }
+
+    .privacy-note {
+      font-size: 0.8rem;
+      color: #5b7b6e;
+      background: #edf3f0;
+      padding: 0.7rem 1.2rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin-top: 1.5rem;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      color: #4b6a5e;
+      font-size: 0.85rem;
+      border-top: 1px solid #dce6e1;
+      padding-top: 1.2rem;
+    }
+
+    .copy-feedback {
+      opacity: 0;
+      transition: opacity 0.2s;
+      font-size: 0.85rem;
+      color: #1b6b4f;
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+    }
+
+    .inline-code {
+      background: #eef3f0;
+      padding: 0.1rem 0.4rem;
+      border-radius: 12px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>📸 Alt Text & SEO Optimizer</h1>
+    <p>For Etsy, Amazon, Shopify — turn image descriptions into search-friendly alt text</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="tool-grid">
+        <!-- input area -->
+        <div class="input-area">
+          <div class="input-group">
+            <label for="productName">Product / listing name *</label>
+            <input type="text" id="productName" placeholder="e.g. Handmade wool beanie – charcoal" value="Handmade wool beanie">
+          </div>
+          <div class="input-group">
+            <label for="keywords">Keywords (comma separated)</label>
+            <textarea id="keywords" rows="2" placeholder="winter hat, unisex beanie, eco-friendly, etsy gift">winter hat, unisex beanie, eco-friendly, etsy gift</textarea>
+            <small>We’ll merge these naturally into alt text.</small>
+          </div>
+          <div class="input-group">
+            <label for="imageDescription">Brief image description (optional)</label>
+            <textarea id="imageDescription" rows="2" placeholder="e.g. model wearing beanie in snowy forest, side view">model wearing beanie in snowy forest, side view</textarea>
+          </div>
+          <div class="flex-row">
+            <button class="btn" id="generateAltBtn">✨ Generate alt text</button>
+            <button class="btn btn-secondary" id="clearBtn">Clear</button>
+          </div>
+          <div class="ad-placeholder">
+            <strong>📢 Ad ·</strong> Boost your Etsy SEO — <a href="#" style="color:#1b6b55; text-decoration:underline;">Try eRank Pro (affiliate)</a> &nbsp;|&nbsp; 
+            <a href="#" style="color:#1b6b55; text-decoration:underline;">Shopify CSV Bulk Editor</a>
+          </div>
+        </div>
+
+        <!-- output area -->
+        <div class="output-area">
+          <div class="badge">🖼️ SEO‑optimized alt text</div>
+          <div class="alt-output-box" id="altOutputBox">Click “Generate alt text” to preview…</div>
+          <div class="flex-row">
+            <button class="btn btn-secondary" id="copyAltBtn">📋 Copy alt text</button>
+            <span class="copy-feedback" id="copyFeedback">✓ Copied!</span>
+          </div>
+
+          <!-- live seo preview -->
+          <div class="seo-preview" id="seoPreview">
+            <span>🔍 SEO preview</span>
+            <div style="margin-top: 0.3rem; font-size:0.95rem;" id="seoPreviewText">
+              Alt text will appear here with a natural structure.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- affiliate / resource section -->
+    <div class="affiliate-resources">
+      <div>
+        <h3>🔗 Seller resources</h3>
+        <p style="font-size:0.9rem; color:#2b5a4b;">Tools for Amazon, Shopify &amp; Etsy sellers</p>
+      </div>
+      <div class="affiliate-links">
+        <a href="#" target="_blank" rel="noopener">CSV SEO Optimizer</a>
+        <a href="#" target="_blank" rel="noopener">Etsy Tag Generator</a>
+        <a href="#" target="_blank" rel="noopener">Amazon Split Test</a>
+        <a href="#" target="_blank" rel="noopener">Shopify Meta Tags</a>
+      </div>
+    </div>
+
+    <!-- privacy note -->
+    <div class="privacy-note">
+      🔒 Privacy: Events may be counted anonymously for product improvement. 
+      No personal data collected. <span style="opacity:0.7;">(reportEvent used if endpoint configured)</span>
+    </div>
+  </main>
+
+  <footer>
+    <span>Image SEO for sellers · built for Etsy, Amazon, Shopify · v1.0</span>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // DOM refs
+    const productNameInput = document.getElementById('productName');
+    const keywordsTextarea = document.getElementById('keywords');
+    const imageDescTextarea = document.getElementById('imageDescription');
+    const altOutputBox = document.getElementById('altOutputBox');
+    const seoPreviewText = document.getElementById('seoPreviewText');
+    const generateBtn = document.getElementById('generateAltBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const copyBtn = document.getElementById('copyAltBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    // ---------- core alt text generator ----------
+    function generateAltText(productName, keywordsStr, imageDesc) {
+      // clean inputs
+      const name = (productName || '').trim();
+      const desc = (imageDesc || '').trim();
+      let keywords = keywordsStr.split(',')
+        .map(k => k.trim())
+        .filter(k => k.length > 0);
+
+      // fallback if nothing
+      if (!name && !desc && keywords.length === 0) {
+        return 'Etsy listing image – please add product name or keywords.';
+      }
+
+      // Build alt text: start with product name
+      let parts = [];
+      if (name) parts.push(name);
+
+      // add description if present
+      if (desc) {
+        // avoid duplication if name already contains similar
+        if (!name.toLowerCase().includes(desc.slice(0, 15).toLowerCase())) {
+          parts.push(desc);
+        }
+      }
+
+      // incorporate up to 3 keywords naturally
+      if (keywords.length > 0) {
+        // pick max 3 relevant
+        const selectedKw = keywords.slice(0, 3);
+        // if description or name doesn't already contain them
+        const existingText = (name + ' ' + desc).toLowerCase();
+        const extraKeywords = selectedKw.filter(kw => !existingText.includes(kw.toLowerCase()));
+        if (extraKeywords.length > 0) {
+          // join as natural phrase
+          parts.push(extraKeywords.join(', '));
+        }
+      }
+
+      // final alt text: join with " – " or ", "
+      let alt = parts.join(' – ');
+      if (!alt) alt = 'Etsy product image';
+
+      // ensure it's not too long (max ~125 chars for alt)
+      if (alt.length > 125) {
+        alt = alt.slice(0, 122) + '…';
+      }
+
+      // add " | Etsy" or similar for SEO? but keep clean
+      if (!alt.toLowerCase().includes('etsy') && alt.length < 100) {
+        alt = alt + ' | Etsy listing';
+      }
+
+      return alt;
+    }
+
+    // ---------- update UI ----------
+    function updateOutput() {
+      const product = productNameInput.value;
+      const keywords = keywordsTextarea.value;
+      const desc = imageDescTextarea.value;
+
+      const altText = generateAltText(product, keywords, desc);
+      altOutputBox.textContent = altText;
+
+      // update seo preview (simulate how it appears in HTML)
+      seoPreviewText.innerHTML = `<span style="color:#1b4a3c;">&lt;img</span> src="listing-photo.jpg" <span style="color:#1b4a3c;">alt</span>="${altText}" <span style="color:#1b4a3c;">&gt;</span>`;
+
+      // report event (anonymously)
+      reportEvent('alt_text_generated', { 
+        altLength: altText.length,
+        hasProduct: !!product,
+        hasKeywords: !!keywords.trim()
+      });
+    }
+
+    // ---------- copy to clipboard ----------
+    function copyAlt() {
+      const text = altOutputBox.textContent;
+      if (!text || text === 'Click “Generate alt text” to preview…') {
+        copyFeedback.textContent = '⚠️ Nothing to copy';
+        copyFeedback.classList.add('show');
+        setTimeout(() => copyFeedback.classList.remove('show'), 1800);
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        copyFeedback.textContent = '✓ Copied!';
+        copyFeedback.classList.add('show');
+        setTimeout(() => copyFeedback.classList.remove('show'), 1800);
+        reportEvent('alt_text_copied', { length: text.length });
+      }).catch(() => {
+        // fallback
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        copyFeedback.textContent = '✓ Copied!';
+        copyFeedback.classList.add('show');
+        setTimeout(() => copyFeedback.classList.remove('show'), 1800);
+      });
+    }
+
+    // ---------- clear ----------
+    function clearAll() {
+      productNameInput.value = '';
+      keywordsTextarea.value = '';
+      imageDescTextarea.value = '';
+      altOutputBox.textContent = 'Click “Generate alt text” to preview…';
+      seoPreviewText.innerHTML = 'Alt text will appear here with a natural structure.';
+      copyFeedback.classList.remove('show');
+      reportEvent('form_cleared', {});
+    }
+
+    // ---------- reportEvent (anonymous, only if endpoint set) ----------
+    window.reportEvent = function(name, payload = {}) {
+      if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+        try {
+          const body = JSON.stringify({ event: name, payload: payload, timestamp: Date.now() });
+          // use sendBeacon or fetch (no credentials)
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(window.ORGANISM_METRICS_ENDPOINT, body);
+          } else {
+            fetch(window.ORGANISM_METRICS_ENDPOINT, {
+              method: 'POST',
+              body: body,
+              keepalive: true,
+              credentials: 'omit'
+            }).catch(() => {});
+          }
+        } catch (e) {
+          // silent fail
+        }
+      }
+    };
+
+    // ---------- event listeners ----------
+    generateBtn.addEventListener('click', updateOutput);
+    clearBtn.addEventListener('click', clearAll);
+    copyBtn.addEventListener('click', copyAlt);
+
+    // optional: auto-generate on load with placeholder values
+    window.addEventListener('DOMContentLoaded', function() {
+      // generate initial alt text from default values
+      updateOutput();
+    });
+
+    // also generate on Ctrl+Enter (optional)
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        updateOutput();
+      }
+    });
+
+    // expose for debugging
+    window.__generateAltText = generateAltText;
+  })();
+</script>
+
+<!-- ORGANISM_METRICS_ENDPOINT example (not set, so reportEvent will not post) 
+     To enable, set: window.ORGANISM_METRICS_ENDPOINT = "https://your-endpoint.example.com/metrics"; 
+     (no default – privacy first) 
+-->
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
